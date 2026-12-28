@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10121d">
+<title>Одна случайная встреча</title>
+<style>
+:root{--ink:#f8f4ee;--muted:#c6c2ce;--pink:#f3a9b9;--gold:#f2d4a0;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10121d;color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 15% 20%,#34344e 0,transparent 42%),radial-gradient(ellipse at 85% 75%,#472d48 0,transparent 38%),linear-gradient(160deg,#111522,#171322 70%,#0c1420);z-index:-2}
+body:after{content:"";position:fixed;inset:0;opacity:.3;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 20%,white 99%,transparent),radial-gradient(1px 1px at 80% 15%,white 99%,transparent),radial-gradient(2px 2px at 65% 55%,white 99%,transparent),radial-gradient(1px 1px at 35% 75%,white 99%,transparent),radial-gradient(1px 1px at 92% 88%,white 99%,transparent);background-size:230px 190px;z-index:-1}
+.wrap{width:min(720px,92vw);margin:auto;padding:28px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pill,button{border:1px solid #ffffff35;border-radius:999px;background:var(--glass);color:var(--ink);padding:11px 16px;font:13px Arial,sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 8px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(43px,9vw,76px);font-weight:normal;line-height:1.02;margin:22px 0}
+p{color:var(--muted);font-size:18px;line-height:1.65;max-width:560px}
+.hero p{max-width:470px}.primary{background:linear-gradient(120deg,#e9a9b9,#f2d4a0);color:#231c29;border:0;font-weight:bold;padding:15px 24px;margin-top:18px}
+section.panel{display:none;text-align:center;padding:42px 22px;margin:24px 0;border:1px solid #ffffff22;border-radius:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 20px 80px #0004;backdrop-filter:blur(14px)}
+section.panel.active{display:block;animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{font-weight:normal;font-size:clamp(30px,6vw,44px);margin:12px 0 18px}
+.choices{display:grid;gap:10px;margin:28px auto 0;max-width:430px}
+.choices button{padding:15px 18px;text-align:left;border-radius:15px;font:16px Georgia,serif;transition:.2s}
+.choices button:hover{background:#ffffff20;transform:translateY(-2px);border-color:#f3a9b9}
+.small{font:12px Arial,sans-serif;color:#aaa5b5;letter-spacing:.08em}
+.mountain{font-size:50px;margin:10px}
+.final{font-size:20px;color:var(--ink)}
+.music{position:sticky;bottom:12px;display:flex;justify-content:center;align-items:center;gap:10px;margin:18px auto 0;width:max-content;max-width:95%;padding:8px 12px;border:1px solid #ffffff2a;border-radius:999px;background:#171522dd;backdrop-filter:blur(15px);font:12px Arial,sans-serif;color:var(--muted)}
+.music button{padding:8px 13px}.music-note{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{text-align:center;color:#827d8d;font:11px Arial,sans-serif;margin-top:45px;letter-spacing:.08em}
+a{color:var(--gold)}
+@media(max-width:480px){.wrap{padding-top:18px}.hero{min-height:75vh}.panel{padding:32px 16px!important}p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>маленькая история</span><span class="pill">Алматы · однажды</span></div>
+  <main>
+    <div class="hero" id="hero">
+      <div class="eyebrow">иногда всё начинается случайно</div>
+      <h1>Одна<br><em>случайная</em><br>встреча</h1>
+      <p>Два человека идут каждый по своим делам. А потом на одной улице их пути ненадолго пересекаются.</p>
+      <button class="primary" onclick="startStory()">Посмотреть, что дальше</button>
+    </div>
+
+    <section class="panel" id="s1">
+      <div class="small">ГЛАВА 01</div><div class="mountain">🌙</div>
+      <h2>Обычный день?</h2>
+      <p>Представь: ты идёшь по улице, думаешь о своём. Вокруг обычный городской шум, прохладный воздух и свои планы.</p>
+      <p>И вдруг рядом оказывается незнакомый человек.</p>
+      <button class="primary" onclick="show('s2')">И что же?</button>
+    </section>
+
+    <section class="panel" id="s2">
+      <div class="small">ГЛАВА 02</div><div class="mountain">✨</div>
+      <h2>Небольшая смелость</h2>
+      <p>Иногда достаточно одного простого вопроса, чтобы незнакомые люди перестали быть незнакомыми.</p>
+      <p>«Привет. Как тебя зовут?»</p>
+      <button class="primary" onclick="show('s3')">Продолжить</button>
+    </section>
+
+    <section class="panel" id="s3">
+      <div class="small">НЕБОЛЬШОЙ ВОПРОС</div>
+      <h2>А ты веришь в случайности?</h2>
+      <p>Выбери то, что тебе ближе. Здесь нет неправильного ответа.</p>
+      <div class="choices">
+        <button onclick="answer('Иногда случайности — самое интересное, что с нами происходит.')">Да. Иногда случайности неслучайны.</button>
+        <button onclick="answer('Не знаю. Но некоторые случайные встречи хочется повторить.')">Не знаю, но некоторые хочется повторить.</button>
+        <button onclick="answer('Я просто люблю неожиданные повороты.')">Я люблю неожиданные повороты.</button>
+      </div>
+      <p class="small" id="answerText" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="s4">
+      <div class="small">ГЛАВА 03</div><div class="mountain">🏔️</div>
+      <h2>Продолжим знакомство?</h2>
+      <p>Мне понравилось наше короткое знакомство. Было бы здорово увидеться ещё раз — просто прогуляться, поговорить и узнать друг друга получше.</p>
+      <p class="final">Как насчёт небольшой прогулки?</p>
+      <div class="choices">
+        <button class="primary" onclick="yes()">Давай, звучит хорошо</button>
+        <button onclick="maybe()">Можно подумать :)</button>
+      </div>
+      <p class="small" id="ending" aria-live="polite"></p>
+    </section>
+  </main>
+  <div class="music">
+    <button id="play" onclick="toggleMusic()">▶ Музыка</button>
+    <span class="music-note">«Дверь» · Прыгай Киска</span>
+    <audio id="song" src="door.mp3" preload="none"></audio>
+  </div>
+  <footer>сделано с теплом · без спешки</footer>
+</div>
+<script>
+function show(id){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.getElementById('hero').style.display='none';
+ const el=document.getElementById(id);el.classList.add('active');
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function startStory(){show('s1')}
+function answer(text){document.getElementById('answerText').textContent=text;setTimeout(()=>show('s4'),850)}
+function yes(){document.getElementById('ending').textContent='Тогда договорились: выберем день и просто погуляем. ❤️'}
+function maybe(){document.getElementById('ending').textContent='Конечно. Никакой спешки — хорошего тебе дня :)'}
+const audio=document.getElementById('song'),play=document.getElementById('play');
+function toggleMusic(){
+ if(audio.paused){audio.play().then(()=>play.textContent='Ⅱ Пауза').catch(()=>{play.textContent='Добавь door.mp3';alert('Положи аудиофайл door.mp3 рядом с index.html в GitHub.');});}
+ else{audio.pause();play.textContent='▶ Музыка';}
+}
+audio.addEventListener('ended',()=>play.textContent='▶ Музыка');
+</script>
+</body>
+</html>
